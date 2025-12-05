@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    # restart: unless-stopped # Ensure the container restarts automatically if it stops
+    environment:
+      - POSTGRES_DB=todo-app-db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=P@ss1234
+    ports:
+      - "5430:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d todo-app-db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:
+

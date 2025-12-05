@@ -1,0 +1,98 @@
+======================================Instructions======================================
+1. Always follow updated industry standard best practices
+
+
+
+
+
+ToDo API with Profile API and Auth using JWT 
+1. Part 1 — Auth + Profile API 
+2. Part 2 — Todo API with Filters + File upload using BASE64
+---
+================================================================= 
+📌 PART 1 — AUTH + PROFILE API 
+================================================================= 
+Objective: 
+Build a simple authentication module using NestJS with registration, login, and a protected profile route. 
+Endpoints Required 
+1. Register 
+POST /auth/register
+Body:
+{ 
+ "name": "John Doe", 
+ "email": "john@example.com", 
+ "password": "secret123" 
+} 
+Requirements: 
+Validate email 
+Password minimum length = 6 
+Hash password with bcrypt 
+Store user in DB (Prisma ORM to be used) 
+2. Login 
+POST /auth/login
+Body: 
+{ 
+ "email": "john@example.com", 
+ "password": "secret@123" 
+} 
+Response: 
+Access Token of the JWT along with the user’s details. 
+3. Protected Profile Route 
+GET /auth/profile Requirements: 
+Use Bearer <token> 
+Return logged-in user’s info 
+Exclude password in response 
+================================================================= 
+📌 PART 2 — TODO CRUD API + FILTER 
+================================================================= 
+Objective: 
+Create a simple Todo app API. Every user can only manage their own todos. 
+Model 
+Todo fields: 
+id title 
+isCompleted (default: false) userId 
+Endpoints Required 
+Create Todo 
+POST /todos 
+{ 
+ "title": "Buy groceries" ,
+ “file”:”nnnnnnnnnn…”
+} 
+NOTE:: file will be in base64
+Get All Todos with Filter 
+GET /todos?completed=true 
+Requirements: 
+If completed=true, return only completed todos 
+If completed=false, return only pending todos 
+If no query → return all todos 
+Only return the todos of the logged-in user 
+A link of the uploaded will also be sent in response
+The uploaded file will be returned in Base64 encode and another parameter will have link
+Get Todo by ID 
+GET /todos/:id 
+Only allow access if the todo belongs to the user 
+Update Todo 
+PUT or PATCH /todos/:id 
+{ 
+ "isCompleted": true 
+} 
+================================================================= 
+📌 TECH GUIDELINES 
+================================================================= 
+Use NestJS
+Use Prisma 
+Use PostgreSQL
+Use class-validator for DTOs
+Use bcrypt for hashing 
+Use JwtModule for authentication 
+Use Nest Guards for protected routes 
+Write clean, modular code 
+MUST USE SWAGGER /api will provide me with all the API documentations. 
+================================================================= 
+📌 SUBMISSION REQUIREMENTS 
+================================================================= 
+GitHub repository link 
+README containing: 
+Setup instructions 
+All API endpoints 
+Example requests 
